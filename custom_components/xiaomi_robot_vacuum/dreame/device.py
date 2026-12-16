@@ -6161,7 +6161,6 @@ class DreameVacuumDevice:
                 DreameVacuumErrorCode.BATTERY_LOW.value,
                 DreameVacuumErrorCode.REMOVE_MOP.value,
                 DreameVacuumErrorCode.MOP_REMOVED_2.value,
-                DreameVacuumErrorCode.LOW_BATTERY_TURN_OFF.value,
                 DreameVacuumErrorCode.SLIPPERY_FLOOR.value,
                 DreameVacuumErrorCode.UNKNOWN_ERROR.value,
                 DreameVacuumErrorCode.CLEAN_MOP_PAD.value,
@@ -8223,7 +8222,7 @@ class DreameVacuumDevice:
         """Dynamic map update interval for the map manager."""
         if self._map_manager:
             if self._protocol.dreame_cloud:
-                return 10 if self.status.active else 30
+                return 5 if self.status.active else 30
             now = time.time()
             if now - self._last_map_request <= 120 or now - self._last_change <= 60:
                 return 2.5 if self.status.active or self.status.started else 5
