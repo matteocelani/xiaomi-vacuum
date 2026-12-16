@@ -1030,6 +1030,7 @@ class DreameVacuumDetergentStatus(IntEnum):
     INSTALLED = 0
     DISABLED = 1
     LOW_DETERGENT = 2
+    NOT_SUPPORTED = 20
 
 
 class DreameVacuumHotWaterStatus(IntEnum):
@@ -3344,6 +3345,15 @@ class DreameVacuumDeviceCapability:
         ):
             self.auto_empty_base = False
 
+        if (
+            not self.no_detergent
+            and self._device.get_property(DreameVacuumProperty.DETERGENT_STATUS)
+            == DreameVacuumDetergentStatus.NOT_SUPPORTED.value
+        ):
+            self.no_detergent = True
+            self.auto_add_detergent = False
+            self.mopping_with_detergent = False
+
         self.detergent = bool(
             self.self_wash_base
             and not self.no_detergent
@@ -3457,7 +3467,7 @@ class DreameVacuumDeviceCapability:
             self.mop_clean_frequency = True
             self.self_clean_frequency = False
             self.floor_material = "d110" in self._device.info.model
-            self.no_detergent = "c102gl" in self._device.info.model
+            self.no_detergent = self.no_detergent or "c102gl" in self._device.info.model
             self.detergent = self.detergent and not self.no_detergent
             self.off_peak_charging = False
             self.camera_streaming = False

@@ -685,7 +685,7 @@ SEGMENT_SELECTS: tuple[DreameVacuumSelectEntityDescription, ...] = (
             and not device.status.cruising
             and (
                 segment.cleaning_mode is DreameVacuumCleaningMode.MOPPING.value
-                and not device.capability.cleaning_route_v2
+                or device.capability.cleaning_route_v2
             )
             and not device.status.cleangenius_cleaning
         ),

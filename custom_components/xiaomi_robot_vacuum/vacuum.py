@@ -1004,7 +1004,7 @@ class DreameVacuum(DreameVacuumEntity, StateVacuumEntity):
     def _check_segments_changed(self) -> None:
         """Check if segments have changed and create repair issue."""
         last_seen = self.last_seen_segments
-        if last_seen is None:
+        if last_seen is None or self.device.status.map_list is None:
             return
 
         current_ids = {seg.id for seg in self._get_segments()}
